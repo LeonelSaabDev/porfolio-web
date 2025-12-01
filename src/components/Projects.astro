@@ -1,0 +1,105 @@
+---
+const PROJECTS = [
+    {
+        title: "Employee Management",
+        description: "Aplicación full stack diseñada para gestionar de manera eficiente la información de empleados dentro de una organización. Permite realizar operaciones CRUD completas, además de ofrecer una interfaz intuitiva para visualizar y administrar los datos. Es un proyecto que demuestra dominio de buenas prácticas, arquitectura organizada y consumo de APIs.",
+        link: "#",
+        github: 'https://github.com/LeonelSaabDev/EmployeeManagementApp.git',
+        images: [
+                    "public/projects/EM1.webp",
+                    "public/projects/EM2.webp",
+                    "public/projects/EM3.webp",
+                    "public/projects/EM4.webp"
+                ],
+        tags: ['C#', 'Angular', 'ASP.NET', 'Entity Framework'],
+    },
+    {
+        title: "The House - Sistema de Gestión de Productos y Ventas",
+        description: "Es una aplicación de escritorio desarrollada en WPF que permite gestionar productos y registrar ventas de manera rápida, visual y eficiente. El sistema incluye inicio de sesión seguro, un dashboard moderno, un CRUD completo de productos y herramientas para registrar ventas y visualizar totales en tiempo real. La aplicación está conectada a una base de datos SQL Server y utiliza buenas prácticas de arquitectura, diseño limpio e interfaces intuitivas orientadas al uso comercial diario.",
+        link: "#",
+        github: 'https://github.com/LeonelSaabDev/TheHouseApp.git',
+        images: [
+                    "public/projects/TheHouseApp1.png",
+                    "public/projects/TheHouseApp2.png",
+                    "public/projects/TheHouseApp3.png",
+                    "public/projects/TheHouseApp4.png"
+                    
+                ],
+        tags: ['C#', 'WPF', 'Entity Framework', 'XAML', 'SQL SERVER'],
+    },
+]
+---
+
+{PROJECTS.map(({ title, description, tags, images, github, link }) => {
+  return (
+    <article class="mb-10 p-6 rounded-xl bg-gray-1000 shadow-xl border border-gray-700">
+      <h3 class="text-xl font-bold mb-2">{title}</h3>
+      <p class="mb-4 text-gray-300 text">{description}</p>
+
+      <ul class="flex gap-2 flex-wrap mb-4">
+        {tags.map(tag => (
+          <li class="px-3 py-1 bg-gray-800 text-gray-200 rounded-full text-sm">{tag}</li>
+        ))}
+      </ul>
+
+      <div 
+        x-data={`{ i: 0, images: ${JSON.stringify(images)} }`}
+        class="relative w-full overflow-hidden rounded-xl"
+      >
+        <img 
+          x-bind:src="images[i]"
+          class="w-full h-64 md:h-[450px] object-cover rounded-xl shadow-2xl transition-all duration-500"
+        />
+
+        <button 
+          @click="i = (i - 1 + images.length) % images.length"
+          class="absolute left-3 top-1/2 -translate-y-1/2 bg-black/50 text-white p-2 rounded-full hover:bg-black/70 transition"
+        >
+          ‹
+        </button>
+
+        <button 
+          @click="i = (i + 1) % images.length"
+          class="absolute right-3 top-1/2 -translate-y-1/2 bg-black/50 text-white p-2 rounded-full hover:bg-black/70 transition"
+        >
+          ›
+        </button>
+
+        <div class="absolute bottom-3 left-1/2 -translate-x-1/2 flex gap-2">
+          {images.map((img, index) => (
+            <div
+              @click={`i = ${index}`}
+              x-bind:class="i === ${index} ? 'bg-white' : 'bg-white/40'"
+              class="w-3 h-3 rounded-full cursor-pointer"
+            ></div>
+          ))}
+        </div>
+        <div class="mt-6 flex gap-4">
+        {github !== '#' && (
+          <a 
+            href={github} 
+            target="_blank" 
+            class="px-4 py-2 bg-gray-800 text-white rounded-lg hover:bg-gray-700 transition flex items-center gap-2"
+          >
+            <svg class="size-5" fill="currentColor" viewBox="0 0 24 24">
+              <path d="M12 .5C5.73.5.5 5.74.5 12.02c0 5.1 3.29 9.42 7.86 10.95.58.11.79-.25.79-.56 0-.27-.01-1.17-.02-2.12-3.2.7-3.88-1.39-3.88-1.39-.53-1.36-1.29-1.72-1.29-1.72-1.06-.73.08-.72.08-.72 1.17.08 1.79 1.21 1.79 1.21 1.04 1.8 2.73 1.28 3.4.98.11-.76.41-1.28.74-1.57-2.56-.29-5.26-1.3-5.26-5.77 0-1.27.45-2.31 1.2-3.12-.12-.3-.52-1.52.11-3.18 0 0 .97-.31 3.18 1.19a11 11 0 0 1 5.8 0c2.2-1.5 3.17-1.19 3.17-1.19.63 1.66.23 2.88.11 3.18.75.81 1.2 1.85 1.2 3.12 0 4.48-2.7 5.48-5.28 5.76.42.36.8 1.08.8 2.17 0 1.57-.02 2.84-.02 3.23 0 .31.21.68.8.56A10.54 10.54 0 0 0 23.5 12C23.5 5.74 18.27.5 12 .5Z"/>
+            </svg>
+            Repository
+          </a>
+        )}
+
+        {link !== '#' && (
+          <a 
+            href={link} 
+            target="_blank" 
+            class="px-4 py-2 bg-blue-600 text-white rounded-lg hover:bg-blue-500 transition"
+          >
+            Ver Demo
+          </a>
+        )}
+      </div>
+      </div>
+
+    </article>
+  );
+})}

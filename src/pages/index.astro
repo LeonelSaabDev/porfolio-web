@@ -1,0 +1,126 @@
+---
+import Badge from '../components/Badge.astro';
+import SocialPills from '../components/SocialPills.astro';
+import Welcome from '../components/Welcome.astro';
+import Layout from '../layouts/Layout.astro';
+import LinkedInIcon from '../components/icons/LinkedIn.astro';
+import GitHubIcon from '../components/icons/GitHub.astro';
+import EmailIcon from '../components/icons/Email.astro';
+import SectionContainer from '../components/SectionContainer.astro';
+import CodeIcon from '../components/icons/Code.astro';
+import ContactIcon from '../components/icons/Contacto.astro'
+import SobreMiIcon from '../components/icons/SobreMi.astro';
+import Experience from '../components/Experience.astro';
+import Projects from '../components/Projects.astro';
+
+// Welcome to Astro! Wondering what to do next? Check out the Astro documentation at https://docs.astro.build
+// Don't want to use any of this? Delete everything in this file, the `assets`, `components`, and `layouts` directories, and start fresh.
+---
+
+<Layout title="Porfolio de Leonel Saab - Desarrollador Web">
+
+	<main class="px-4">
+		<SectionContainer class="py-44 pb-44">		
+			<h1 class="text-white text-3xl md:text-4xl lg:text-5xl font-bold flex flex-row gap-x-4 pb-6 lg:pb-10">
+				Hey, soy Leonel <a
+				href="https://www.linkedin.com/in/leonelsaab/"
+				target="_blank"
+				rel="noopener"
+				class="flex justify-center items-center">
+				<Badge>Disponible para trabajar</Badge></a>
+			</h1>
+			<h2 class="text-xl lg:text-2xl text-wrap max-w-[700px]"><span class="text-blue-200/90"> 		Desarrollador en formación con experiencia en C#, ASP.NET, SQL Server y Angular.</span> <span class="text-red-100/90"> De Salta, Argentina.</span> <span class="opacity-80"> Me apasiona crear aplicaciones modernas y seguir creciendo como desarrollador full stack. </span>
+			</h2>
+
+			<nav class="flex gap-4 mt-8 flex-wrap">
+				<SocialPills href="https://www.linkedin.com/in/leonelsaab/">
+					<LinkedInIcon class="size-4 md:size-6"/>
+					LinkedIn
+				</SocialPills>
+				<SocialPills href="https://github.com/LeonelSaabDev">
+					<GitHubIcon class="size-4 md:size-6"/>
+					GitHub
+				</SocialPills>
+				<SocialPills href="mailto:leosaab619@gmail.com">
+					<EmailIcon class="size-4 md:size-6"/>
+					leosaab619@gmail.com
+				</SocialPills>						
+			</nav>
+		</SectionContainer>		
+
+		<SectionContainer id="sobre-mi">			
+				<h2 class="text-3xl font-semibold mb-8 flex gap-x-3 items-center">
+					<SobreMiIcon class="size-6"/>
+					Sobre Mí
+				</h2>
+				</div>
+			<div class="mb-24 p-6 rounded-xl bg-gray-1000 shadow-xl border border-gray-700">    
+				<div class="flex items-center gap-3 mb-6">
+				
+				<p class="text-lg leading-relaxed text-neutral-300">
+				Soy Leonel Saab, desarrollador en formación especializado en C#, .NET, 
+				SQL Server y Angular. Me apasiona crear aplicaciones web completas, 
+				eficientes y fáciles de usar, aplicando buenas prácticas, arquitectura 
+				clara y diseño moderno. Me gusta crear soluciones prácticas, modernas 
+				y bien estructuradas.
+				<br/><br/>
+				Soy una persona curiosa, organizada y enfocada en mejorar cada día. 
+				Mi objetivo es crecer como Full Stack Developer y aportar valor real 
+				a equipos y proyectos.
+				</p>
+  			</div>
+		</SectionContainer>
+
+		<SectionContainer id="proyectos">
+			<h2 class="text-3xl font-semibold mb-8 flex gap-x-3 items-center">
+				<CodeIcon class="size-7" />
+				Proyectos
+			</h2>
+			<Projects />
+		</SectionContainer>
+
+		<SectionContainer id="contacto">
+			
+			<h2 class="text-3xl font-semibold mb-8 flex gap-x-3 items-center">
+				<ContactIcon class="size-7"/>
+				Contacto</h2>
+			<div class="w-full bg-gray-1000 backdrop-blur-xl border border-white/10 py-20">
+    
+    <div class="w-full max-w-[1120px] mx-auto px-6 text-center">
+      
+      
+	  <h3 class="text-neutral-300 max-w-xl mx-auto mb-14">
+        Podés contactarme por cualquiera de estos medios. Siempre abierto a proyectos, oportunidades o colaboraciones.
+      </h3>
+
+      <div class="grid grid-cols-1 md:grid-cols-3 gap-4 mb-8 max-w-4xl mx-auto">
+
+		        <!-- GitHub -->
+        	<a 	href="https://github.com/LeonelSaabDev" target="_blank"
+        		class="p-10 rounded-2xl bg-white/1 border border-white/10 backdrop-blur-lg 
+                hover:scale-110 hover:bg-white/10 transition shadow-lg flex flex-col justify-center items-center gap-4">
+				<GitHubIcon class="size-10"/>
+				<h3 class="text-xl font-semibold">GitHub</h3>
+        	</a>
+
+		        <!-- LinkedIn -->
+        	<a 	href="https://www.linkedin.com/in/leonelsaab/" target="_blank"
+        		class="p-10 rounded-2xl bg-white/1 border border-white/10 backdrop-blur-lg 
+                hover:scale-110 hover:bg-white/10 transition shadow-lg flex flex-col justify-center items-center gap-4">
+				<LinkedInIcon class="size-10"/>
+				<h3 class="text-xl font-semibold">LinkedIn</h3>
+        	</a>
+
+        		<!-- Email -->
+        	<a	href="mailto:leosaab619@gmail.com"
+        		class="p-10 rounded-2xl bg-white/1 border border-white/10 backdrop-blur-lg 
+                hover:scale-110 hover:bg-white/10 transition shadow-lg flex flex-col justify-center items-center gap-4">
+				<EmailIcon class="size-10"/>
+				<h3 class="text-xl font-semibold">Email</h3>
+       		</a>
+      </div>
+    </div>
+  </div>
+		</SectionContainer>
+	</main>
+</Layout>
